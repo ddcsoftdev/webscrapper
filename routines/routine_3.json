@@ -7,17 +7,29 @@
         {
             "element_id": "authorName",
             "search_words": [],
-            "full_sentence": true
+            "full_sentence": true,
+            "xpath_search": {
+                "activate": false,
+                "xpath": ""
+            }
         },  
         {
             "element_id": "title",
             "search_words": [],
-            "full_sentence": true
+            "full_sentence": true,
+            "xpath_search": {
+                "activate": false,
+                "xpath": "/html/body/shreddit-app/div[1]/div/div/main/shreddit-feed/article[2]/shreddit-post/a[3]/div/div/p[1]"
+            }
         },
         {
             "element_id": "text-body",
             "search_words": [],
-            "full_sentence": true
+            "full_sentence": true,
+            "xpath_search": {
+                "activate": true,
+                "xpath": "/html/body/shreddit-app/div[1]/div/div/main/shreddit-feed/article[2]/shreddit-post/a[3]/div/div/p[1]/text()"
+            }
         }
     ]
 }

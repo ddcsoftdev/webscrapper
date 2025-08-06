@@ -22,8 +22,7 @@ def create_empty_routine():
         xpath = dict()
         xpath["activate"] = False
         xpath["xpath"] = ""
-        
-        template["xpath_search"] = xpath
+        target["xpath_search"] = xpath
     
         template["targets"] = []
         template["targets"].append(target)

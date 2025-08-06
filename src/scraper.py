@@ -134,10 +134,23 @@ def scrape_html_targeted(content: bytes, url: str, targets: list) -> dict:
         element_id = target.get('element_id', '').strip()
         search_words = target.get('search_words', [])
         full_sentence = target.get('full_sentence', False)
+        xpath_search = target.get('xpath_search', {})
         
         if element_id:
             all_target_keys.append(element_id)
-            content_list = scrape_html_target(soup, element_id, search_words, full_sentence)
+            
+            # Check if xpath_search is activated
+            if xpath_search.get('activate', False):
+                # Use XPath for searching
+                xpath = xpath_search.get('xpath', '')
+                if xpath:
+                    content_list = scrape_html_target_xpath(soup, xpath, search_words, full_sentence)
+                else:
+                    content_list = []
+            else:
+                # Use normal element search
+                content_list = scrape_html_target(soup, element_id, search_words, full_sentence)
+            
             if content_list:
                 all_matches.append((element_id, content_list))
             else:
@@ -179,6 +192,53 @@ def scrape_json_targeted(json_data: dict, url: str, targets: list) -> dict:
     }
     
     return scraped_data
+
+def scrape_html_target_xpath(soup: BeautifulSoup, xpath: str, search_words: list, full_sentence: bool) -> list:
+    # Check if XPath ends with /text()
+    extract_text = False
+    if xpath.endswith('/text()'):
+        extract_text = True
+        xpath = xpath[:-6]  # Remove /text() from the end
+    
+    elements = find_elements_by_xpath(soup, xpath)
+    
+    if not elements:
+        return []
+    
+    content = []
+    
+    if extract_text:
+        # If /text() was specified, extract text content directly
+        for element in elements:
+            if hasattr(element, 'get_text'):
+                # It's a BeautifulSoup element
+                text_content = element.get_text(strip=True)
+            else:
+                # It's already text content
+                text_content = str(element).strip()
+            
+            if text_content:
+                if not search_words:
+                    content.append(text_content)
+                else:
+                    if full_sentence:
+                        sentences = re.split(r'[.!?]+', text_content)
+                        for sentence in sentences:
+                            sentence = sentence.strip()
+                            if sentence and any(word.lower() in sentence.lower() for word in search_words):
+                                content.append(sentence)
+                    else:
+                        for word in search_words:
+                            if word.lower() in text_content.lower():
+                                content.append(word)
+    else:
+        # Normal element processing
+        for element in elements:
+            element_content = extract_text_recursive(element, search_words, full_sentence)
+            if element_content:
+                content.append(' '.join(element_content))
+    
+    return content
 
 def scrape_html_target(soup: BeautifulSoup, element_id: str, search_words: list, full_sentence: bool) -> list:
     elements = []
@@ -265,7 +325,7 @@ def find_elements_by_xpath(soup: BeautifulSoup, xpath: str) -> list:
         path_parts = xpath.split('/')
         current_elements = [soup]
         
-        # Process each part of the path and collect elements at each level
+        # Follow the exact path to the final elements
         for i, part in enumerate(path_parts):
             if not part:
                 continue
@@ -289,12 +349,13 @@ def find_elements_by_xpath(soup: BeautifulSoup, xpath: str) -> list:
                     found_elements = element.find_all(part)
                     new_elements.extend(found_elements)
             
-            # Add elements found at this level to our collection
-            elements.extend(new_elements)
             current_elements = new_elements
             
             if not current_elements:
                 break
+        
+        # Only return the final elements (not intermediate ones)
+        elements.extend(current_elements)
         
     except Exception as e:
         print(f"Error parsing XPath {xpath}: {e}")
