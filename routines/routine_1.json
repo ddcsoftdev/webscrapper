@@ -5,7 +5,12 @@
     "targeted": false,
     "targets": [
         {
-            "element_id": ["author", "quote"],
+            "element_id": "author",
+            "search_words": [],
+            "full_sentence": false
+        },
+        {
+            "element_id": "quote",
             "search_words": [],
             "full_sentence": false
         }

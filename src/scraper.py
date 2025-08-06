@@ -128,23 +128,20 @@ def scrape_html_targeted(content: bytes, url: str, targets: list) -> dict:
     soup = BeautifulSoup(content, 'html.parser')
     
     all_matches = []
-    all_target_keys = set()
+    all_target_keys = []
     
     for target in targets:
-        element_ids = target.get('element_id', [])
+        element_id = target.get('element_id', '').strip()
         search_words = target.get('search_words', [])
         full_sentence = target.get('full_sentence', False)
         
-        if element_ids and isinstance(element_ids, list):
-            for element_id in element_ids:
-                if element_id and element_id.strip():
-                    element_id_clean = element_id.strip()
-                    all_target_keys.add(element_id_clean)
-                    content_list = scrape_html_target(soup, element_id_clean, search_words, full_sentence)
-                    if content_list:
-                        all_matches.append((element_id_clean, content_list))
-                    else:
-                        all_matches.append((element_id_clean, []))
+        if element_id:
+            all_target_keys.append(element_id)
+            content_list = scrape_html_target(soup, element_id, search_words, full_sentence)
+            if content_list:
+                all_matches.append((element_id, content_list))
+            else:
+                all_matches.append((element_id, []))
     
     combined_data = combine_matches(all_matches, all_target_keys)
     
@@ -158,23 +155,20 @@ def scrape_html_targeted(content: bytes, url: str, targets: list) -> dict:
 
 def scrape_json_targeted(json_data: dict, url: str, targets: list) -> dict:
     all_matches = []
-    all_target_keys = set()
+    all_target_keys = []
     
     for target in targets:
-        element_ids = target.get('element_id', [])
+        element_id = target.get('element_id', '').strip()
         search_words = target.get('search_words', [])
         full_sentence = target.get('full_sentence', False)
         
-        if element_ids and isinstance(element_ids, list):
-            for element_id in element_ids:
-                if element_id and element_id.strip():
-                    element_id_clean = element_id.strip()
-                    all_target_keys.add(element_id_clean)
-                    content_list = scrape_json_target(json_data, element_id_clean, search_words, full_sentence)
-                    if content_list:
-                        all_matches.append((element_id_clean, content_list))
-                    else:
-                        all_matches.append((element_id_clean, []))
+        if element_id:
+            all_target_keys.append(element_id)
+            content_list = scrape_json_target(json_data, element_id, search_words, full_sentence)
+            if content_list:
+                all_matches.append((element_id, content_list))
+            else:
+                all_matches.append((element_id, []))
     
     combined_data = combine_matches(all_matches, all_target_keys)
     
@@ -405,7 +399,7 @@ def scrape_json_target(json_data: dict, element_id: str, search_words: list, ful
     
     return content
 
-def combine_matches(all_matches: list, all_target_keys: set) -> list:
+def combine_matches(all_matches: list, all_target_keys: list) -> list:
     if not all_matches:
         return []
     

@@ -5,17 +5,17 @@
     "targeted": true,
     "targets": [
         {
-            "element_id": ["authorName", "comunnity-hover-card"],
+            "element_id": "authorName",
             "search_words": [],
             "full_sentence": true
         },
         {
-            "element_id": ["title"],
+            "element_id": "title",
             "search_words": [],
             "full_sentence": true
         },
         {
-            "element_id": ["text-body"],
+            "element_id": "text-body",
             "search_words": [],
             "full_sentence": true
         }

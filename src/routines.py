@@ -15,9 +15,16 @@ def create_empty_routine():
         template["targeted"] = False
         
         target = dict()
-        target["element_id"] = []
+        target["element_id"] = ""
         target["search_words"] = []
         target["full_sentence"] = False
+
+        xpath = dict()
+        xpath["activate"] = False
+        xpath["xpath"] = ""
+        
+        template["xpath_search"] = xpath
+    
         template["targets"] = []
         template["targets"].append(target)
         
