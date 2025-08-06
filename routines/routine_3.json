@@ -1,0 +1,23 @@
+{
+    "name": "routine_3",
+    "url": "https://www.reddit.com/",
+    "headers": {},
+    "targeted": true,
+    "targets": [
+        {
+            "element_id": ["authorName", "subreddit-name"],
+            "search_words": [],
+            "full_sentence": true
+        },
+        {
+            "element_id": ["title"],
+            "search_words": [],
+            "full_sentence": true
+        },
+        {
+            "element_id": ["text-body"],
+            "search_words": [],
+            "full_sentence": true
+        }
+    ]
+}

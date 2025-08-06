@@ -1,0 +1,23 @@
+{
+    "name": "routine_2",
+    "url": "https://www.reddit.com/r/Python/",
+    "headers": {},
+    "targeted": true,
+    "targets": [
+        {
+            "element_id": ["authorName", "comunnity-hover-card"],
+            "search_words": [],
+            "full_sentence": true
+        },
+        {
+            "element_id": ["title"],
+            "search_words": [],
+            "full_sentence": true
+        },
+        {
+            "element_id": ["text-body"],
+            "search_words": [],
+            "full_sentence": true
+        }
+    ]
+}

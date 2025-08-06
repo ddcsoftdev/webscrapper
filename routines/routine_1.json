@@ -1,0 +1,13 @@
+{
+    "name": "routine_1",
+    "url": "https://quotes.toscrape.com/",
+    "headers": {},
+    "targeted": false,
+    "targets": [
+        {
+            "element_id": ["author", "quote"],
+            "search_words": [],
+            "full_sentence": false
+        }
+    ]
+}
